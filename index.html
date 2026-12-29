@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beesy POS v2.5.0 — Phần Mềm Bán Hàng Đa Ngành F&amp;B &amp; Tạp Hóa</title>
+  <meta name="description" content="Beesy POS v2.5.0 — Phần mềm bán hàng POS hiện đại cho quán cafe, trà sữa và cửa hàng tạp hóa. Quét mã vạch, đặt hàng QR, bán Offline không lo mất mạng, cài đặt 1 chạm trên mọi thiết bị." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      /* Dark Theme (Default) */
+      --bg: #090e1a;
+      --bg-elevated: #0f1729;
+      --bg-card: #121c30;
+      --bg-sub: #18253f;
+      --bg-nav: rgba(9, 14, 26, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.42);
+      --text: #f3f6fb;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-strong: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-ink: #111827;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --danger: #f43f5e;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
+      --hero-glow-1: rgba(245, 158, 11, 0.14);
+      --hero-glow-2: rgba(16, 185, 129, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #faf8f4;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-sub: #f3efe8;
+      --bg-nav: rgba(250, 248, 244, 0.86);
+      --border: rgba(28, 25, 23, 0.1);
+      --border-strong: rgba(217, 119, 6, 0.45);
+      --text: #1c1917;
+      --text-secondary: #44403c;
+      --muted: #6b635b;
+      --accent: #d97706;
+      --accent-strong: #b45309;
+      --accent-soft: rgba(217, 119, 6, 0.11);
+      --accent-ink: #ffffff;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.1);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.1);
+      --danger: #e11d48;
+      --shadow-sm: 0 4px 18px rgba(28, 25, 23, 0.06);
+      --shadow-lg: 0 24px 56px rgba(28, 25, 23, 0.11);
+      --hero-glow-1: rgba(245, 158, 11, 0.12);
+      --hero-glow-2: rgba(16, 185, 129, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -10%, var(--hero-glow-1), transparent 70%),
+        radial-gradient(ellipse 45% 32% at 92% 18%, var(--hero-glow-2), transparent 65%);
+      background-repeat: no-repeat;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      display: grid;
+      place-items: center;
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+      flex-shrink: 0;
+    }
+
+    .version-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 14px 20px 18px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-drawer-links a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer-links a:hover {
+      background: var(--bg-sub);
+      color: var(--text);
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #111827;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-sub);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 0.98rem;
+      border-radius: 12px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 58px 0 36px;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 18px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .trust-pill .ok {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* ================= HERO INTERACTIVE MOCKUP FRAME ================= */
+    .hero-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .frame-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-sub);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .chrome-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chrome-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .chrome-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .pos-sim {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      min-height: 360px;
+    }
+
+    .pos-sim-left {
+      padding: 18px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sim-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-search {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .sim-status-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .sim-cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-cat {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--bg-sub);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .sim-cat.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .sim-products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .sim-prod {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .sim-prod:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .sim-prod-emoji {
+      font-size: 1.35rem;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .sim-prod-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sim-prod-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .sim-prod-price {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .pos-sim-right {
+      padding: 18px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 10px 0;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-sub);
+    }
+
+    .cart-row-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .cart-pay-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pay-pill {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 8px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .pay-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .cart-total-val {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .sim-checkout-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .notice-bar strong {
+      color: var(--success);
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 64px 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* ================= FEATURE HIGHLIGHTS (2x2) ================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .feature-visual {
+      background: var(--bg-sub);
+      border-bottom: 1px solid var(--border);
+      padding: 18px;
+      min-height: 188px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .mini-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .pill-green { background: var(--success-soft); color: var(--success); }
+    .pill-amber { background: var(--accent-soft); color: var(--accent); }
+    .pill-blue { background: var(--info-soft); color: var(--info); }
+
+    .feature-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-amber { background: var(--accent-soft); color: var(--accent); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+
+    .feature-body h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .feature-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ================= 6 MODULES (3x2) ================= */
+    .mod-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mod-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .mod-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ================= INSTALL PWA & OFFLINE ================= */
+    .install-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .platform-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .platform-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .platform-tab.active {
+      background: var(--accent);
+      color: #111827;
+      border-color: transparent;
+    }
+
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step-item {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .step-item h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .offline-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .offline-callout strong {
+      color: var(--text);
+    }
+
+    /* ================= PRICING (3 TIERS) ================= */
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-card.featured {
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 46px rgba(245, 158, 11, 0.14);
+      position: relative;
+    }
+
+    .plan-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+    }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-list li.locked {
+      color: var(--muted);
+      opacity: 0.78;
+    }
+
+    /* ================= CONTACT / ACTIVATION ================= */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .contact-card.featured {
+      border-color: var(--border-strong);
+    }
+
+    .qr-placeholder {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 16px;
+      padding: 18px;
+      width: 204px;
+      margin: 6px auto;
+      text-align: center;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .qr-svg {
+      width: 148px;
+      height: 148px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    /* ================= FAQ ================= */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: border-color 0.18s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-ans {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 46px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ================= LIGHTBOX & TOAST ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 8, 16, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 150;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .pos-sim {
+        grid-template-columns: 1fr;
+      }
+      .pos-sim-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .grid-3, .install-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links, .nav-cta-desktop {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .sim-products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      section {
+        padding: 46px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar" aria-label="Điều hướng chính">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+        </span>
+        <span>BEESY POS</span>
+        <span class="version-badge">v2.5.0</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features">Tính năng</a></li>
+        <li><a href="#modules">6 Module</a></li>
+        <li><a href="#install">Cài App &amp; Offline</a></li>
+        <li><a href="#pricing">Bảng gói</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+        <li><a href="#faq">Hỏi đáp</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển đổi Sáng / Tối">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Dùng thử 14 ngày</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Mở menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="#features" onclick="closeMobileMenu()">Tính năng nổi bật</a>
+        <a href="#modules" onclick="closeMobileMenu()">Trọn bộ 6 Module</a>
+        <a href="#install" onclick="closeMobileMenu()">Cài App PWA &amp; Bán Offline</a>
+        <a href="#pricing" onclick="closeMobileMenu()">Bảng gói sử dụng</a>
+        <a href="#contact" onclick="closeMobileMenu()">Liên hệ &amp; Kích hoạt</a>
+        <a href="#faq" onclick="closeMobileMenu()">Hỏi đáp</a>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="width:100%" onclick="closeMobileMenu()">Dùng thử miễn phí 14 ngày</a>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="hero-kicker">Beesy POS v2.5.0 • 1 Nền Tảng • 2 Chế Độ Ngành Hàng</div>
+      <h1>
+        Bán Hàng Siêu Tốc Cho <span class="highlight">Quán Cafe F&amp;B</span> &amp; <span class="highlight">Cửa Hàng Tạp Hóa</span>
+      </h1>
+      <p class="hero-lead">
+        Phần mềm quản lý bán hàng thế hệ mới chạy mượt trên điện thoại, máy tính bảng và PC mà không cần mua thiết bị đắt tiền.
+        Hỗ trợ quét mã vạch, đặt hàng QR tại bàn, màn hình bếp KDS, bán hàng Offline không lo mất mạng và in bill K58/K80 chuẩn đẹp.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary btn-lg">🚀 Đăng ký dùng thử 14 ngày (Full Pro)</a>
+        <a href="#install" class="btn btn-secondary btn-lg">📱 Xem cách cài App 1 chạm</a>
+      </div>
+
+      <div class="trust-row">
+        <span class="trust-pill"><span class="ok">✓</span> Dùng thử 14 ngày mở Full tính năng</span>
+        <span class="trust-pill"><span class="ok">✓</span> Bán hàng Offline tự đồng bộ</span>
+        <span class="trust-pill"><span class="ok">✓</span> Không thu phí % trên đơn hàng</span>
+        <span class="trust-pill"><span class="ok">✓</span> Dữ liệu Firebase riêng biệt</span>
+      </div>
+
+      <!-- Interactive Live App Showcase Frame -->
+      <div class="hero-frame" aria-label="Mô phỏng giao diện Beesy POS v2.5.0">
+        <div class="frame-chrome">
+          <div style="display:flex; align-items:center;">
+            <div class="chrome-dots" aria-hidden="true">
+              <span class="chrome-dot dot-r"></span>
+              <span class="chrome-dot dot-y"></span>
+              <span class="chrome-dot dot-g"></span>
+            </div>
+            <span class="chrome-title" id="chromeUrl">beesy-pos.web.app/pos • Chế độ F&amp;B</span>
+          </div>
+          <div class="mode-switcher" role="tablist" aria-label="Chuyển chế độ mô phỏng ngành hàng">
+            <button type="button" class="mode-tab active" id="tabFnb" onclick="switchPosMode('fnb')">☕ Quán Cafe / F&amp;B</button>
+            <button type="button" class="mode-tab" id="tabGrocery" onclick="switchPosMode('grocery')">🛒 Tạp hóa / Mã vạch</button>
+          </div>
+        </div>
+
+        <div class="pos-sim">
+          <div class="pos-sim-left">
+            <div class="sim-toolbar">
+              <div class="sim-search" id="simSearch">🔍 Tìm món nhanh: Cà phê muối, Trà đào, Matcha...</div>
+              <span class="sim-status-tag">● Online • Sẵn sàng Offline</span>
+            </div>
+            <div class="sim-cats" id="simCats"></div>
+            <div class="sim-products" id="simProducts"></div>
+          </div>
+
+          <div class="pos-sim-right">
+            <div>
+              <div class="cart-header">
+                <span id="simCartTitle">🧾 Đơn mang về #HD-108</span>
+                <span class="mini-pill pill-amber">Thanh toán tại chỗ</span>
+              </div>
+              <div class="cart-items" id="simCartItems"></div>
+            </div>
+            <div>
+              <div class="cart-pay-pills">
+                <div class="pay-pill active">💵 Tiền mặt</div>
+                <div class="pay-pill">🏦 VietQR</div>
+                <div class="pay-pill">✂️ Chia bill</div>
+              </div>
+              <div class="cart-total-row">
+                <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Khách cần trả</span>
+                <span class="cart-total-val" id="simCartTotal">114.000đ</span>
+              </div>
+              <button type="button" class="sim-checkout-btn" onclick="showToast('Đơn mẫu đã lưu & sẵn sàng in bill K80!')">
+                Thanh toán &amp; In hóa đơn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-bar">
+        <span>⚡ <strong>Phiên bản v2.5.0 hợp nhất:</strong> Một bộ mã nguồn duy nhất, bật/tắt linh hoạt chế độ <strong>F&amp;B (Cafe / Trà sữa)</strong> hoặc <strong>Tạp hóa (Mã vạch / Lốc-Thùng / Cân ký)</strong> ngay trong Cài đặt.</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= FEATURE HIGHLIGHTS (2x2) ================= -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Giải quyết đúng nỗi đau thực tế của chủ quán &amp; chủ tiệm</h2>
+          <p>Tối ưu từng thao tác chạm trên cả điện thoại lẫn máy tính — nhân viên mới làm quen trong 5 phút.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Card 1 -->
+          <article class="feature-card">
+            <div class="feature-visual" onclick="openLightbox('Bán hàng & Thanh toán 1 màn hình', 'Trên máy tính, giỏ hàng và khung thanh toán (Tiền mặt, Chuyển khoản VietQR, Chia thanh toán, Voucher, Khách hàng) tích hợp sẵn ở cột bên phải — không cần mở popup rườm rà. Trên điện thoại, giao diện gọn gàng tối ưu thao tác 1 ngón tay.')">
+              <span class="zoom-hint">🔍 Xem chi tiết</span>
+              <div class="mini-row">
+                <span><strong>☕ Cà phê sữa đá (Size L)</strong> • Ít đường</span>
+                <span class="mini-pill pill-amber">35.000đ</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>🍑 Trà đào cam sả</strong> • Thêm thạch</span>
+                <span class="mini-pill pill-amber">45.000đ</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>🏦 Thanh toán VietQR</strong> • Tự động tạo mã đúng số tiền</span>
+                <span class="mini-pill pill-green">1 chạm xong</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <span class="tag tag-amber">TỐC ĐỘ CAO • DESKTOP &amp; MOBILE</span>
+              <h3>Thanh toán tích hợp ngay trong giỏ hàng — Giảm 50% thao tác</h3>
+              <p>Hỗ trợ chọn Size/Topping nhanh, chia thanh toán nhiều hình thức, in bill nhiệt K58/K80 có logo &amp; mã VietQR căn giữa chuẩn đẹp, hoặc gửi ảnh bill qua Zalo cho khách.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-card">
+            <div class="feature-visual" onclick="openLightbox('Tạp hóa 3 chế độ mã vạch & Quy đổi Lốc/Thùng', 'Tích hợp sẵn 3 chế độ bán hàng tạp hóa: (1) Đầu đọc mã vạch USB/Bluetooth cắm là chạy, (2) Camera điện thoại quét liên tục, (3) Chạm màn hình cảm ứng. Tự động áp giá sỉ theo số lượng, bán lẻ theo cân ký (0.25kg) và cảnh báo hàng sắp hết hạn trước 30 ngày.')">
+              <span class="zoom-hint">🔍 Xem chi tiết</span>
+              <div class="mini-row">
+                <span><strong>📦 Sữa tươi TH 180ml</strong> • Quét mã thùng/lốc</span>
+                <span class="mini-pill pill-blue">Tự quy đổi 48 hộp</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>⚖️ Gạo ST25 bán cân ký</strong> • Nhập 2.5 kg</span>
+                <span class="mini-pill pill-amber">Tự tính giá lẻ</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>⏰ Cảnh báo hạn sử dụng</strong> • Còn 18 ngày</span>
+                <span class="mini-pill pill-green">Lọc tự động</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <span class="tag tag-info">MỚI TRÊN v2.5.0 • TẠP HÓA</span>
+              <h3>Quét mã vạch 3 chế độ, Quy đổi Lốc/Thùng &amp; Giá sỉ tự động</h3>
+              <p>Cắm máy quét USB/Bluetooth hoặc dùng chính camera điện thoại quét liên tục. Hỗ trợ bán cân ký thập phân, tự nhảy giá sỉ khi khách mua nhiều và nhắc hàng cận date.</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-card">
+            <div class="feature-visual" onclick="openLightbox('Đặt hàng Online /dat-hang & Màn hình Bếp KDS', 'Khách quét mã QR tại quán hoặc bấm link đặt hàng trên Facebook/Zalo để tự chọn món, chọn giờ hẹn lấy (Pre-Order). Đơn lập tức đổ về app chính kèm thông báo đỏ realtime, chủ quán duyệt 1 chạm là đẩy thẳng sang màn hình pha chế KDS.')">
+              <span class="zoom-hint">🔍 Xem chi tiết</span>
+              <div class="mini-row">
+                <span><strong>🔔 Đơn Online mới #ON-24</strong> • Hẹn lấy 14:30</span>
+                <span class="mini-pill pill-green">Duyệt 1 chạm</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>👨‍🍳 Màn hình bếp KDS</strong> • Đang pha chế (2 món)</span>
+                <span class="mini-pill pill-amber">Realtime</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>📲 Mã QR đặt món tại quầy</strong> • Không qua app trung gian</span>
+                <span class="mini-pill pill-blue">0% chiết khấu</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <span class="tag tag-success">KHÔNG TỐN PHÍ SÀN • REALTIME</span>
+              <h3>Link &amp; QR Đặt hàng Online đồng bộ thẳng về Bếp KDS</h3>
+              <p>Tạo sẵn mã QR đặt hàng riêng cho quán. Khách tự đặt mang về hoặc hẹn giờ lấy trước (Pre-Order), đơn báo chuông realtime về máy thu ngân và đẩy sang màn hình pha chế.</p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="feature-card">
+            <div class="feature-visual" onclick="openLightbox('Bán hàng Offline & Báo cáo Lợi nhuận Realtime', 'Khi Wi-Fi/4G chập chờn hoặc mất mạng hoàn toàn, Beesy POS tự động chuyển sang hàng đợi Offline lưu đơn an toàn trên máy và tự đồng bộ lên đám mây ngay khi có mạng. Trang chủ hiển thị doanh thu, lợi nhuận gộp và Top món bán chạy tức thì.')">
+              <span class="zoom-hint">🔍 Xem chi tiết</span>
+              <div class="mini-row">
+                <span><strong>📡 Chế độ Offline</strong> • Đã lưu 3 đơn chờ đồng bộ</span>
+                <span class="mini-pill pill-amber">Không mất đơn</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>📊 Top bán chạy hôm nay</strong> • Lọc Doanh thu / SL / Lãi</span>
+                <span class="mini-pill pill-green">+24% tuần này</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>🎯 Radar chăm sóc khách</strong> • 5 khách quen lâu chưa ghé</span>
+                <span class="mini-pill pill-blue">Nhắc Zalo 1 chạm</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <span class="tag tag-amber">BỀN BỈ 24/7 • BÁO CÁO NHANH</span>
+              <h3>Mất mạng vẫn bán bình thường — Báo cáo lãi lỗ rõ từng ly</h3>
+              <p>Hàng đợi Offline chống mất đơn giờ cao điểm. Hệ thống tự trừ kho theo công thức định lượng, tính giá vốn &amp; lợi nhuận ròng, kèm Radar nhắc chăm sóc khách quen.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 CORE MODULES (3x2) ================= -->
+    <section id="modules">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Trọn bộ 6 Module quản lý toàn diện trong 1 ứng dụng nhẹ</h2>
+          <p>Đầy đủ nghiệp vụ từ quầy thu ngân, kho nguyên liệu đến kế toán sổ quỹ và chăm sóc khách hàng.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="mod-card">
+            <h3>1. Bán hàng POS &amp; In Bill</h3>
+            <ul class="check-list">
+              <li>Thanh toán 1 chạm tích hợp ngay bên phải màn hình PC</li>
+              <li>Tiền mặt, VietQR tự tạo mã, chuyển khoản &amp; chia bill</li>
+              <li>In bill nhiệt K58/K80 có logo + QR hoặc xuất ảnh gửi khách</li>
+              <li>Lưu tạm đơn, sửa đơn, hủy đơn &amp; in lại hóa đơn nhanh</li>
+            </ul>
+          </div>
+
+          <div class="mod-card">
+            <h3>2. Đa ngành F&amp;B &amp; Tạp hóa</h3>
+            <ul class="check-list">
+              <li>F&amp;B: Size, Topping, Ghi chú pha chế, Combo, Bếp KDS</li>
+              <li>Tạp hóa: Quét mã vạch USB/Camera, bán lẻ theo cân ký</li>
+              <li>Quy đổi Lốc/Thùng ↔ Đơn vị lẻ, tự động áp giá sỉ</li>
+              <li>Cảnh báo sản phẩm sắp hết hạn sử dụng trước 30 ngày</li>
+            </ul>
+          </div>
+
+          <div class="mod-card">
+            <h3>3. Đặt hàng Online &amp; Pre-Order</h3>
+            <ul class="check-list">
+              <li>Trang đặt hàng riêng `/dat-hang` kèm mã QR in dán quầy</li>
+              <li>Khách chọn giờ hẹn lấy (Pre-Order) giúp quán chủ động pha</li>
+              <li>Chuông &amp; thanh thông báo đỏ realtime toàn hệ thống</li>
+              <li>Duyệt đơn 1 chạm trực tiếp từ màn hình Bếp hoặc Đơn Online</li>
+            </ul>
+          </div>
+
+          <div class="mod-card">
+            <h3>4. Kho, Định lượng &amp; Nhập hàng</h3>
+            <ul class="check-list">
+              <li>Thiết lập định lượng nguyên liệu (recipe) cho từng món</li>
+              <li>Tự động trừ tồn kho mỗi khi phát sinh hóa đơn bán</li>
+              <li>Phiếu nhập hàng, cập nhật giá vốn &amp; lịch sử xuất nhập</li>
+              <li>Cảnh báo đỏ khi nguyên liệu hoặc hàng hóa chạm ngưỡng tối thiểu</li>
+            </ul>
+          </div>
+
+          <div class="mod-card">
+            <h3>5. Khách hàng CRM &amp; Công nợ</h3>
+            <ul class="check-list">
+              <li>Lưu lịch sử mua hàng, tổng chi tiêu &amp; tích điểm thành viên</li>
+              <li>Theo dõi sổ công nợ khách hàng &amp; thu nợ từng phần minh bạch</li>
+              <li>Radar tự động lọc khách quen lâu chưa quay lại</li>
+              <li>Áp dụng mã giảm giá Voucher theo % hoặc số tiền cố định</li>
+            </ul>
+          </div>
+
+          <div class="mod-card">
+            <h3>6. Báo cáo, Sổ quỹ &amp; Bảo mật</h3>
+            <ul class="check-list">
+              <li>Dashboard tải siêu nhanh: Doanh thu, Chi phí, Lợi nhuận gộp</li>
+              <li>Top món bán tốt nhất lọc theo Doanh thu, Số lượng &amp; Lợi nhuận</li>
+              <li>Sổ quỹ thu-chi theo ca, phân quyền Chủ quán / Nhân viên</li>
+              <li>Nhật ký thao tác chống thất thoát &amp; bán Offline tự đồng bộ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALL PWA & OFFLINE ================= -->
+    <section id="install">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Cài đặt App (PWA) trong 10 giây — Không cần qua CH Play / App Store</h2>
+          <p>Chạy toàn màn hình mượt như ứng dụng gốc trên mọi thiết bị, luôn tự cập nhật tính năng mới nhất.</p>
+        </div>
+
+        <div class="install-box">
+          <div class="platform-tabs" role="tablist" aria-label="Chọn nền tảng cài đặt">
+            <button type="button" class="platform-tab active" id="platAndroid" onclick="switchPlatform('android')">🤖 Android (Chrome)</button>
+            <button type="button" class="platform-tab" id="platIos" onclick="switchPlatform('ios')">🍎 iPhone / iPad (Safari)</button>
+            <button type="button" class="platform-tab" id="platPc" onclick="switchPlatform('pc')">💻 Máy tính (Chrome / Edge)</button>
+          </div>
+
+          <div class="install-steps" id="installSteps"></div>
+
+          <div class="offline-callout">
+            <div style="font-size:1.35rem; line-height:1;">🛡️</div>
+            <div>
+              <strong>An tâm bán hàng kể cả khi đứt mạng Wi-Fi / 4G:</strong> Beesy POS tự động lưu cache danh mục sản phẩm, phương thức thanh toán và hàng đợi hóa đơn ngay trên thiết bị. Khi có mạng trở lại, toàn bộ đơn Offline sẽ tự động đẩy lên hệ thống đám mây Firebase riêng của quán mà không bị trùng hay mất dữ liệu.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING TIERS ================= -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Gói sử dụng linh hoạt — Minh bạch, không phí ẩn</h2>
+          <p>Bắt đầu dùng thử 14 ngày đầy đủ tính năng Pro trước khi quyết định. Kích hoạt nhanh bằng mã bản quyền.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Trial -->
+          <div class="plan-card">
+            <div>
+              <span class="tag tag-success">TRẢI NGHIỆM THỰC TẾ</span>
+              <h3 class="plan-name">Dùng thử 14 ngày</h3>
+              <div class="plan-price">0đ</div>
+              <p class="plan-desc">Mở khóa toàn bộ tính năng giống gói Nâng cao (Pro) trong 14 ngày để test thực tế tại quán.</p>
+              <ul class="plan-list">
+                <li>✅ Đầy đủ cả chế độ F&amp;B và Tạp hóa v2.5.0</li>
+                <li>✅ Bán hàng POS, In bill K58/K80 &amp; Offline</li>
+                <li>✅ Màn hình bếp KDS &amp; Đặt hàng Online QR</li>
+                <li>✅ Kho định lượng, Voucher, Combo &amp; Báo cáo</li>
+                <li>✅ Hỗ trợ setup dữ liệu ban đầu qua Zalo</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-secondary" style="width:100%">Nhận link dùng thử ngay</a>
+          </div>
+
+          <!-- Basic -->
+          <div class="plan-card">
+            <div>
+              <span class="tag tag-info">QUÁN NHỎ • TIẾT KIỆM</span>
+              <h3 class="plan-name">Gói Cơ bản (Basic)</h3>
+              <div class="plan-price">Liên hệ</div>
+              <p class="plan-desc">Gọn nhẹ với toàn bộ nghiệp vụ bán hàng &amp; quản lý thu chi cốt lõi hằng ngày.</p>
+              <ul class="plan-list">
+                <li>✅ Bán hàng POS (Desktop + Mobile) &amp; Offline</li>
+                <li>✅ Quản lý Đơn hàng, Thực đơn / Hàng hóa</li>
+                <li>✅ Khách hàng, Công nợ &amp; Sổ quỹ thu-chi</li>
+                <li>✅ Báo cáo doanh thu tổng quan hằng ngày</li>
+                <li class="locked">🔒 KDS, Đặt hàng Online, Kho định lượng, Voucher &amp; Combo (có nút nâng cấp)</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-secondary" style="width:100%">Tư vấn gói Cơ bản</a>
+          </div>
+
+          <!-- Pro / Lifetime -->
+          <div class="plan-card featured">
+            <div>
+              <span class="tag tag-amber">PHỔ BIẾN NHẤT • FULL PRO</span>
+              <h3 class="plan-name">Gói Nâng cao (Pro) / Trọn đời</h3>
+              <div class="plan-price">Trọn gói</div>
+              <p class="plan-desc">Mở khóa 100% tính năng cao cấp — chọn gia hạn linh hoạt theo tháng, năm hoặc mua Trọn đời.</p>
+              <ul class="plan-list">
+                <li>✅ Toàn bộ tính năng của gói Cơ bản</li>
+                <li>✅ Màn hình bếp KDS &amp; Đặt hàng Online `/dat-hang`</li>
+                <li>✅ Kho nguyên liệu, Công thức định lượng &amp; Nhập hàng</li>
+                <li>✅ Voucher khuyến mãi, Combo &amp; Radar chăm sóc khách</li>
+                <li>✅ Báo cáo lợi nhuận chuyên sâu &amp; Nhật ký hoạt động</li>
+                <li>✅ Tùy chọn gói <strong>Trọn đời</strong> — không lo gia hạn hằng năm</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="width:100%">Đăng ký gói Pro / Trọn đời</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT & ACTIVATION ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Kích hoạt nhanh &amp; Hỗ trợ triển khai 1-1 cho quán của bạn</h2>
+          <p>Nhắn trực tiếp để nhận tài khoản dùng thử 14 ngày, mã kích hoạt bản quyền hoặc tư vấn kết nối máy in bill &amp; máy quét mã vạch.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="contact-card featured">
+            <div>
+              <span class="tag tag-amber">KÍCH HOẠT NHANH QUA ZALO</span>
+              <h3 style="font-size:1.2rem; font-weight:800; margin:10px 0 6px;">Quét mã QR hoặc sao chép Zalo hỗ trợ</h3>
+              <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">
+                Hỗ trợ tạo cửa hàng, nhập menu/sản phẩm ban đầu và cấp mã kích hoạt chỉ trong 5 phút.
+              </p>
+
+              <div class="qr-placeholder" title="Khung QR mẫu — sẽ thay bằng mã QR Zalo / VietQR thật của bạn">
+                <svg class="qr-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mã QR mẫu">
+                  <rect width="120" height="120" rx="8" fill="#ffffff"/>
+                  <rect x="10" y="10" width="32" height="32" rx="4" stroke="#111827" stroke-width="6"/>
+                  <rect x="20" y="20" width="12" height="12" fill="#111827"/>
+                  <rect x="78" y="10" width="32" height="32" rx="4" stroke="#111827" stroke-width="6"/>
+                  <rect x="88" y="20" width="12" height="12" fill="#111827"/>
+                  <rect x="10" y="78" width="32" height="32" rx="4" stroke="#111827" stroke-width="6"/>
+                  <rect x="20" y="88" width="12" height="12" fill="#111827"/>
+                  <rect x="52" y="14" width="8" height="8" fill="#111827"/>
+                  <rect x="52" y="30" width="8" height="8" fill="#111827"/>
+                  <rect x="64" y="22" width="8" height="8" fill="#111827"/>
+                  <rect x="14" y="52" width="8" height="8" fill="#111827"/>
+                  <rect x="30" y="52" width="12" height="12" fill="#d97706"/>
+                  <rect x="50" y="50" width="20" height="20" rx="4" fill="#d97706"/>
+                  <rect x="78" y="52" width="10" height="10" fill="#111827"/>
+                  <rect x="96" y="52" width="10" height="10" fill="#111827"/>
+                  <rect x="52" y="78" width="10" height="10" fill="#111827"/>
+                  <rect x="68" y="86" width="12" height="12" fill="#111827"/>
+                  <rect x="88" y="78" width="18" height="10" fill="#111827"/>
+                  <rect x="88" y="96" width="18" height="10" fill="#111827"/>
+                </svg>
+                <div style="font-size:0.74rem; font-weight:700; color:#44403c;">QR Zalo / VietQR (Bản mẫu)</div>
+              </div>
+            </div>
+
+            <div class="copy-box">
+              <span>Zalo: <strong id="zaloNumber">09xx.xxx.xxx</strong></span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyText('09xx.xxx.xxx', 'Đã sao chép số Zalo mẫu!')">📋 Sao chép</button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <span class="tag tag-success">ĐỒNG HÀNH CÙNG CHỦ QUÁN</span>
+              <h3 style="font-size:1.2rem; font-weight:800; margin:10px 0 8px;">Dịch vụ cài đặt &amp; Tùy biến theo yêu cầu</h3>
+              <ul class="check-list" style="margin-top:14px;">
+                <li>Hỗ trợ 1-1 từ xa cài đặt máy in bill K58/K80 và đầu đọc mã vạch</li>
+                <li>Nhập sẵn thực đơn quán cafe hoặc danh mục hàng tạp hóa từ file Excel</li>
+                <li>Cấp hệ thống dữ liệu Firebase độc lập — bảo mật tuyệt đối cho từng cửa hàng</li>
+                <li>Nhận tùy biến giao diện, in tem nhãn, hoặc tính năng đặc thù riêng cho chuỗi quán</li>
+                <li>Cập nhật phiên bản mới liên tục, không phát sinh chi phí ẩn</li>
+              </ul>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" style="flex:1" onclick="showToast('Bạn có thể gắn link Zalo thật vào nút này khi xuất bản!')">💬 Nhắn Zalo tư vấn ngay</button>
+              <button type="button" class="btn btn-secondary" style="flex:1" onclick="showToast('Bạn có thể gắn link Facebook Page vào nút này!')">📘 Xem Fanpage Facebook</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Câu hỏi thường gặp</h2>
+          <p>Những thắc mắc phổ biến trước khi bắt đầu dùng Beesy POS tại cửa hàng.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Quán bị mất mạng Wi-Fi đột ngột thì có bán hàng và lưu đơn được không?</summary>
+            <div class="faq-ans">
+              Có! Từ bản v2.4.6 trở lên, Beesy POS tích hợp cơ chế bán hàng Offline thông minh. Khi thiết bị mất mạng, bạn vẫn chọn món, chọn phương thức thanh toán và lưu hóa đơn bình thường vào hàng đợi cục bộ. Ngay khi có mạng lại, hệ thống tự động đồng bộ toàn bộ đơn lên đám mây mà không làm mất doanh thu.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Tôi có cần mua máy POS chuyên dụng đắt tiền không? Có dùng được máy in bill &amp; đầu đọc mã vạch không?</summary>
+            <div class="faq-ans">
+              Không cần. Beesy POS chạy mượt trực tiếp trên điện thoại Android, iPhone, iPad, laptop hoặc máy tính bàn sẵn có. Hệ thống tương thích với hầu hết máy in hóa đơn nhiệt K58/K80 (USB, LAN, Bluetooth) và đầu đọc mã vạch USB/Bluetooth (cắm vào là quét được ngay, hoặc dùng luôn camera điện thoại).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Chế độ F&amp;B và Tạp hóa trên v2.5.0 hoạt động thế nào?</summary>
+            <div class="faq-ans">
+              Beesy POS v2.5.0 cho phép bạn chọn mô hình cửa hàng ngay khi khởi tạo hoặc chuyển đổi trong mục Cài đặt. Chế độ <strong>F&amp;B</strong> tối ưu cho quán cafe/trà sữa (Size, Topping, Màn hình bếp KDS, Đặt hàng QR). Chế độ <strong>Tạp hóa</strong> tối ưu cho bán lẻ (Quét mã vạch 3 chế độ, Quy đổi Lốc/Thùng, Giá sỉ tự động, Bán cân ký và Cảnh báo hạn sử dụng).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Hết 14 ngày dùng thử thì dữ liệu thực đơn và đơn hàng của tôi có bị mất không?</summary>
+            <div class="faq-ans">
+              Hoàn toàn không mất. Toàn bộ thực đơn, khách hàng, công nợ và lịch sử đơn hàng của bạn vẫn được giữ nguyên vẹn. Bạn chỉ cần nhập mã kích hoạt gói Cơ bản (Basic), Nâng cao (Pro) hoặc Trọn đời ngay trên màn hình là mở khóa tiếp tục bán hàng lập tức.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div><strong>Beesy POS v2.5.0</strong> — Giải pháp quản lý bán hàng tối ưu cho Quán Cafe F&amp;B &amp; Cửa hàng Tạp hóa Việt Nam.</div>
+      <div class="footer-links">
+        <a href="#features">Tính năng</a>
+        <a href="#modules">6 Module</a>
+        <a href="#install">Cài App PWA</a>
+        <a href="#pricing">Bảng gói</a>
+        <a href="#contact">Liên hệ kích hoạt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <div class="lightbox-head">
+        <h3 id="lightboxTitle" style="font-size:1.15rem; font-weight:800;">Chi tiết tính năng</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeLightbox()">✕ Đóng</button>
+      </div>
+      <p id="lightboxDesc" style="color:var(--text-secondary); font-size:0.95rem; line-height:1.7;"></p>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ===== Theme Toggle (Dark / Light) =====
+    const htmlEl = document.documentElement;
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('beesy_intro_theme') || 'dark';
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('beesy_intro_theme', theme);
+    }
+    applyTheme(savedTheme);
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // ===== Mobile Menu =====
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('open');
+    }
+
+    // ===== Hero Interactive POS Mode Switcher (F&B vs Grocery) =====
+    const posData = {
+      fnb: {
+        url: 'beesy-pos.web.app/pos • Chế độ F&B (Cafe / Trà sữa)',
+        search: '🔍 Tìm món nhanh: Cà phê muối, Trà đào, Matcha...',
+        cats: ['Tất cả', 'Cà phê', 'Trà trái cây', 'Đá xay', 'Bánh ngọt'],
+        products: [
+          { emoji: '☕', name: 'Cà phê Muối', meta: 'Size M • Lạnh', price: '32.000đ' },
+          { emoji: '🧋', name: 'Trà Sữa Oolong', meta: 'Trân châu trắng', price: '38.000đ' },
+          { emoji: '🍑', name: 'Trà Đào Cam Sả', meta: 'Bán chạy #1', price: '42.000đ' },
+          { emoji: '🍵', name: 'Matcha Latte', meta: 'Sữa yến mạch', price: '45.000đ' },
+          { emoji: '🥐', name: 'Croissant Bơ', meta: 'Nướng nóng', price: '28.000đ' },
+          { emoji: '🍋', name: 'Trà Chanh Giã Tay', meta: 'Size L', price: '30.000đ' }
+        ],
+        cartTitle: '🧾 Đơn mang về #HD-108',
+        cart: [
+          { name: 'Cà phê Muối (Size M)', sub: 'Ít ngọt • 1 × 32.000đ', price: '32.000đ' },
+          { name: 'Trà Đào Cam Sả (Size L)', sub: 'Thêm thạch đào • 2 × 41.000đ', price: '82.000đ' }
+        ],
+        total: '114.000đ'
+      },
+      grocery: {
+        url: 'beesy-pos.web.app/pos • Chế độ Tạp hóa (Mã vạch)',
+        search: '📷 Quét mã vạch USB / Camera hoặc gõ tên sản phẩm...',
+        cats: ['Tất cả', 'Sữa & Đồ uống', 'Gia vị', 'Bánh kẹo', 'Hàng cân ký'],
+        products: [
+          { emoji: '🥛', name: 'Sữa TH True Milk', meta: 'Lốc 4 hộp • Có giá thùng', price: '36.000đ' },
+          { emoji: '🍜', name: 'Mì Hảo Hảo Tôm', meta: 'Tự giá sỉ từ 10 gói', price: '4.500đ' },
+          { emoji: '🍚', name: 'Gạo ST25 (Cân ký)', meta: 'Bán lẻ 0.5kg / 1kg', price: '34.000đ/kg' },
+          { emoji: '🧴', name: 'Nước rửa chén 750g', meta: 'Mã: 8934868123', price: '29.000đ' },
+          { emoji: '🥤', name: 'Coca-Cola 1.5L', meta: 'HSD: còn 95 ngày', price: '22.000đ' },
+          { emoji: '🍪', name: 'Bánh Oreo Vani', meta: 'Mã: 7622210456', price: '18.000đ' }
+        ],
+        cartTitle: '🛒 Hóa đơn lẻ #TH-215',
+        cart: [
+          { name: 'Sữa TH True Milk (1 Thùng)', sub: 'Quy đổi 48 hộp • Giá thùng', price: '385.000đ' },
+          { name: 'Gạo ST25 (2.5 kg)', sub: 'Cân ký • 2.5 × 34.000đ', price: '85.000đ' }
+        ],
+        total: '470.000đ'
+      }
+    };
+
+    function switchPosMode(mode) {
+      const d = posData[mode];
+      document.getElementById('tabFnb').classList.toggle('active', mode === 'fnb');
+      document.getElementById('tabGrocery').classList.toggle('active', mode === 'grocery');
+      document.getElementById('chromeUrl').textContent = d.url;
+      document.getElementById('simSearch').textContent = d.search;
+      document.getElementById('simCartTitle').textContent = d.cartTitle;
+      document.getElementById('simCartTotal').textContent = d.total;
+
+      document.getElementById('simCats').innerHTML = d.cats.map((c, i) =>
+        `<span class="sim-cat ${i === 0 ? 'active' : ''}">${c}</span>`
+      ).join('');
+
+      document.getElementById('simProducts').innerHTML = d.products.map(p => `
+        <div class="sim-prod">
+          <div class="sim-prod-emoji">${p.emoji}</div>
+          <div class="sim-prod-name">${p.name}</div>
+          <div class="sim-prod-meta">${p.meta}</div>
+          <div class="sim-prod-price">${p.price}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('simCartItems').innerHTML = d.cart.map(item => `
+        <div class="cart-row">
+          <div>
+            <div style="font-weight:700;">${item.name}</div>
+            <div class="cart-row-sub">${item.sub}</div>
+          </div>
+          <strong style="font-family:var(--font-mono); color:var(--accent);">${item.price}</strong>
+        </div>
+      `).join('');
+    }
+    switchPosMode('fnb');
+
+    // ===== Install PWA Platform Switcher =====
+    const platformGuides = {
+      android: [
+        { n: '01', title: 'Mở link Beesy POS bằng Chrome', desc: 'Truy cập đường dẫn cửa hàng của bạn trên trình duyệt Google Chrome.' },
+        { n: '02', title: 'Chọn "Cài đặt ứng dụng"', desc: 'Bấm biểu tượng 3 chấm (⋮) ở góc trên bên phải → chọn Cài đặt ứng dụng / Thêm vào màn hình chính.' },
+        { n: '03', title: 'Mở từ màn hình chính', desc: 'Biểu tượng Beesy POS xuất hiện như app thật, chạy toàn màn hình và hỗ trợ bán Offline.' }
+      ],
+      ios: [
+        { n: '01', title: 'Mở link Beesy POS bằng Safari', desc: 'Dùng trình duyệt Safari mặc định trên iPhone hoặc iPad để cài đặt chuẩn nhất.' },
+        { n: '02', title: 'Bấm nút Chia sẻ (Share)', desc: 'Chạm biểu tượng hình vuông có mũi tên hướng lên ở thanh dưới cùng → kéo chọn "Thêm vào MH chính".' },
+        { n: '03', title: 'Xác nhận "Thêm"', desc: 'App Beesy POS sẵn sàng trên màn hình chính, mở siêu nhanh và không vướng thanh địa chỉ.' }
+      ],
+      pc: [
+        { n: '01', title: 'Mở bằng Chrome hoặc Edge', desc: 'Truy cập link Beesy POS trên máy tính quầy thu ngân (Windows hoặc macOS).' },
+        { n: '02', title: 'Bấm biểu tượng Cài đặt (⊕)', desc: 'Ở góc phải thanh địa chỉ URL, bấm biểu tượng máy tính có mũi tên tải xuống → chọn "Cài đặt".' },
+        { n: '03', title: 'Ghim lên thanh Taskbar', desc: 'App mở cửa sổ riêng gọn đẹp, sẵn sàng kết nối máy in nhiệt K80 và đầu đọc mã vạch USB.' }
+      ]
+    };
+
+    function switchPlatform(p) {
+      document.getElementById('platAndroid').classList.toggle('active', p === 'android');
+      document.getElementById('platIos').classList.toggle('active', p === 'ios');
+      document.getElementById('platPc').classList.toggle('active', p === 'pc');
+      document.getElementById('installSteps').innerHTML = platformGuides[p].map(s => `
+        <div class="step-item">
+          <div class="step-num">${s.n}</div>
+          <h4>${s.title}</h4>
+          <p>${s.desc}</p>
+        </div>
+      `).join('');
+    }
+    switchPlatform('android');
+
+    // ===== Lightbox =====
+    const lightbox = document.getElementById('lightbox');
+    function openLightbox(title, desc) {
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      lightbox.classList.add('open');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ===== Copy & Toast =====
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
+      } else {
+        showToast(msg);
+      }
+    }
+  </script>
+</body>
+</html>
